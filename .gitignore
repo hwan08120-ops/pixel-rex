@@ -2,8 +2,9 @@
 .godot/
 /android/
 
-# 빌드 산출물
-/build/
+# 빌드 산출물 (Godot 임포트 방지 파일만 유지)
+/build/*
+!/build/.gdignore
 
 # 이 프로젝트와 무관한 폴더 (실수로 들어온 것)
 /-/
