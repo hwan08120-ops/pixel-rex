@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://asset/dinoCharactersVersion1.1/sheets/DinoSprites - vita.png" id="2_skin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(40, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slide"]
+size = Vector2(40, 30)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_player")
+skin = ExtResource("2_skin")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 6)
+scale = Vector2(3, 3)
+
+[node name="StandShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="SlideShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_slide")
+disabled = true

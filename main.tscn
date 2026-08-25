@@ -1,0 +1,183 @@
+[gd_scene load_steps=7 format=3 uid="uid://bsjomjqchlamn"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://background.gd" id="3_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(3000, 40)
+
+[sub_resource type="Gradient" id="Gradient_dark"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0.02, 0.02, 0.08, 0, 0.02, 0.02, 0.08, 0.88)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dark"]
+gradient = SubResource("Gradient_dark")
+width = 256
+height = 4
+fill_to = Vector2(1, 0)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("3_bg")
+
+[node name="DayNight" type="CanvasModulate" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(576, 620)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Ground"]
+offset_left = -1500.0
+offset_top = -20.0
+offset_right = 1500.0
+offset_bottom = 28.0
+color = Color(0.24, 0.46, 0.26, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 560)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DarknessLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Darkness" type="TextureRect" parent="DarknessLayer"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("GradientTexture2D_dark")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -440.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.325, 0.325, 0.325, 1)
+theme_override_font_sizes/font_size = 32
+text = "HI 00000  00000"
+horizontal_alignment = 2
+
+[node name="TitleLabel" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 150.0
+offset_right = 400.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0.22, 0.19, 0.34, 1)
+theme_override_font_sizes/font_size = 80
+text = "PIXEL REX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartLabel" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 270.0
+offset_right = 400.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.325, 0.325, 0.325, 1)
+theme_override_font_sizes/font_size = 32
+text = "PRESS SPACE TO START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkinLabel" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 340.0
+offset_right = 400.0
+offset_bottom = 385.0
+theme_override_colors/font_color = Color(0.2, 0.17, 0.3, 1)
+theme_override_font_sizes/font_size = 26
+text = "<   VITA   >"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 432.0
+offset_right = 400.0
+offset_bottom = 462.0
+theme_override_colors/font_color = Color(0.45, 0.4, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+text = "LEFT / RIGHT : CHANGE DINO      DOWN : CHANGE MODE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModeLabel" type="Label" parent="UI"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 390.0
+offset_right = 400.0
+offset_bottom = 428.0
+theme_override_colors/font_color = Color(0.2, 0.17, 0.3, 1)
+theme_override_font_sizes/font_size = 26
+text = "MODE : CLASSIC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -150.0
+offset_right = 450.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.22, 0.19, 0.34, 1)
+theme_override_font_sizes/font_size = 42
+text = "G A M E  O V E R"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverStats" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 138.0
+offset_right = 400.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0.45, 0.4, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -80.0
+offset_right = 450.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.22, 0.19, 0.34, 1)
+theme_override_font_sizes/font_size = 48
+text = "P A U S E D
+PRESS ESC TO RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://obstacle.gd" id="1_bird"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bird"]
+size = Vector2(54, 30)
+
+[node name="Bird" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_bird")
+kind = "bird"
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bird")

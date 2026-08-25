@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://meteor.gd" id="1_meteor"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(42, 30)
+
+[node name="Meteor" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_meteor")
+
+[node name="Marker" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+scale = Vector2(3, 3)
+
+[node name="Rock" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -680)
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -680)
+shape = SubResource("RectangleShape2D_rock")
+disabled = true
