@@ -43,6 +43,11 @@ func _ready() -> void:
 	_add_text("A ONE-BUTTON PIXEL RUNNER", 34, Vector2(0, 232),
 			Color(0.24, 0.2, 0.36), 10)
 
+	# 유튜브 썸네일용 제작자 표기 (godot -- credit 으로 실행할 때만)
+	if "credit" in OS.get_cmdline_user_args():
+		_add_text("2026년 아현산업정보학교 게임제작과 07번 박주환", 40,
+				Vector2(0, 430), Color(0.14, 0.11, 0.22), 12)
+
 func _add_obstacle(kind: String, pos: Vector2) -> void:
 	var scene: PackedScene = load("res://flock.tscn" if kind == "flock" else "res://obstacle.tscn")
 	var ob := scene.instantiate()
